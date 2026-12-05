@@ -3,7 +3,7 @@ import { useEffect, useState, useRef } from 'react'
 import { 
   LayoutDashboard, PlayCircle, UserCircle, LogOut, ChevronRight, 
   CheckCircle2, Clock, BookOpen, ArrowRight, FileText, Sparkles, 
-  Pencil, Star, StickyNote, Menu, X, AlertCircle, 
+  Pencil, Star, StickyNote, Menu, X, AlertCircle,Calculator, 
   Headphones, Rocket, Trophy, Gamepad2, School, Bot, MessageCircle, Send, ArrowLeft, LifeBuoy, Map, ChevronLeft, HelpCircle
 } from 'lucide-react'
 
@@ -813,9 +813,18 @@ const concluirLivro = async () => {
                     </div>
                   </div>
 
-                  <div className="bg-[#F9F6F0] border-4 border-dashed border-[#1A1A1A] rounded-[30px] md:rounded-[40px] flex flex-col items-center justify-center p-8 opacity-60 h-full min-h-[350px]">
-                     <Gamepad2 size={60} className="text-[#1A1A1A] mb-4 opacity-50" />
-                     <p className="font-black text-xl text-[#1A1A1A] uppercase text-center italic">Mais jogos<br/>sendo criados...</p>
+                  <div onClick={() => window.location.href = '/sudoku-matematico'} className="bg-white border-4 border-[#1A1A1A] rounded-[30px] md:rounded-[40px] shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] md:shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] hover:-translate-y-2 hover:shadow-none transition-all cursor-pointer flex flex-col overflow-hidden group">
+                    <div className="h-48 md:h-56 bg-[#1E1B4B] border-b-4 border-[#1A1A1A] relative flex items-center justify-center overflow-hidden">
+                       <div className="absolute top-4 left-4 bg-[#FFDE03] text-[#1A1A1A] px-3 py-1 rounded-xl text-xs md:text-sm font-black uppercase border-2 border-[#1A1A1A] shadow-[2px_2px_0px_0px_rgba(26,26,26,1)] z-10 animate-pulse">NOVO!</div>
+                       <Calculator size={80} className="text-[#FFDE03] drop-shadow-md relative z-10 group-hover:rotate-12 transition-transform md:w-[100px] md:h-[100px]" />
+                    </div>
+                    <div className="p-6 md:p-8 flex flex-col flex-1">
+                       <h4 className="text-2xl md:text-3xl font-black uppercase leading-tight text-[#1A1A1A] mb-2 md:mb-3 italic">Sudoku Matemático</h4>
+                       <p className="font-bold text-[#555] text-sm md:text-base mb-6 md:mb-8 flex-1">Complete os quadros usando raciocínio lógico e resolva as operações matemáticas!</p>
+                       <button className="w-full py-4 bg-[#3B82F6] border-4 border-[#1A1A1A] text-white rounded-2xl font-black uppercase text-sm md:text-lg flex items-center justify-center gap-2 shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] group-hover:bg-[#1E1B4B] transition-colors">
+                         <PlayCircle size={24} strokeWidth={3} /> Jogar Agora
+                       </button>
+                    </div>
                   </div>
                 </div>
               </div>
