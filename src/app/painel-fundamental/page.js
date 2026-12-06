@@ -4,7 +4,7 @@ import {
   LayoutDashboard, PlayCircle, UserCircle, LogOut, ChevronRight, 
   CheckCircle2, Clock, BookOpen, ArrowRight, FileText, Sparkles, 
   Pencil, Star, StickyNote, Menu, X, AlertCircle,Calculator, 
-  Headphones, Rocket, Trophy, Gamepad2, School, Bot, MessageCircle, Send, ArrowLeft, LifeBuoy, Map, ChevronLeft, HelpCircle, Puzzle
+  Headphones, Rocket, Trophy, Gamepad2, School, Bot, MessageCircle, Send, ArrowLeft, LifeBuoy, Map, ChevronLeft, HelpCircle, Puzzle, Grid3X3
 } from 'lucide-react'
 
 // ARRAY DE AVATARES DIVERTIDOS E INCLUSIVOS
@@ -845,6 +845,38 @@ const concluirLivro = async () => {
                     </button>
                   </div>
                 </div>
+                <div
+                    onClick={() => (window.location.href = '/cruzadinha-matematica')}
+                    className="bg-white border-4 border-[#1A1A1A] rounded-[30px] md:rounded-[40px] shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] md:shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] hover:-translate-y-2 hover:shadow-none transition-all cursor-pointer flex flex-col overflow-hidden group"
+                  >
+                    <div
+                      className="h-48 md:h-56 bg-[#D1FAE5] border-b-4 border-[#1A1A1A] relative flex items-center justify-center overflow-hidden"
+                      style={{
+                        backgroundImage:
+                          'linear-gradient(to right, rgba(26,26,26,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(26,26,26,0.08) 1px, transparent 1px)',
+                        backgroundSize: '20px 20px',
+                      }}
+                    >
+                      <div className="absolute top-4 left-4 bg-[#FFDE03] text-[#1A1A1A] px-3 py-1 rounded-xl text-xs md:text-sm font-black uppercase border-2 border-[#1A1A1A] shadow-[2px_2px_0px_0px_rgba(26,26,26,1)] z-10 animate-pulse">
+                        NOVO!
+                      </div>
+                      <Grid3X3
+                        size={80}
+                        className="text-[#1A1A1A] drop-shadow-md relative z-10 group-hover:rotate-12 transition-transform md:w-[100px] md:h-[100px]"
+                      />
+                    </div>
+                    <div className="p-6 md:p-8 flex flex-col flex-1">
+                      <h4 className="text-2xl md:text-3xl font-black uppercase leading-tight text-[#1A1A1A] mb-2 md:mb-3 italic">
+                        Cruzadinha Matemática
+                      </h4>
+                      <p className="font-bold text-[#555] text-sm md:text-base mb-6 md:mb-8 flex-1">
+                        Complete as contas na horizontal e na vertical e vença tramas cada vez maiores!
+                      </p>
+                      <button className="w-full py-4 bg-emerald-500 border-4 border-[#1A1A1A] text-white rounded-2xl font-black uppercase text-sm md:text-lg flex items-center justify-center gap-2 shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] group-hover:bg-emerald-600 transition-colors">
+                        <PlayCircle size={24} strokeWidth={3} /> Jogar Agora
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             )}
