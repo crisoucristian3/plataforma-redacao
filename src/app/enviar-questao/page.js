@@ -10,12 +10,14 @@ import {
   HelpCircle, 
   Layers,
   GraduationCap,
-  Rocket
+  Rocket,
+  School,
 } from 'lucide-react'
 
 export default function EnviarQuestaoEnem() {
   const [loading, setLoading] = useState(false)
   const [tipoFoco, setTipoFoco] = useState(null) // null = Tela de Escolha | 'fundamental' | 'enem'
+  const [banca, setBanca] = useState('GERAL') // 'GERAL' | 'IFMA'
   
   const [titulo, setTitulo] = useState('')
   const [enunciado, setEnunciado] = useState('')
@@ -37,10 +39,10 @@ export default function EnviarQuestaoEnem() {
   }, [])
 
   // Quando o professor escolhe o bloco, configuramos o padrão daquela área
-  const escolherFoco = (foco) => {
+  const escolherFoco = (foco, bancaEscolhida = 'GERAL') => {
     setTipoFoco(foco)
+    setBanca(bancaEscolhida)
     setCaderno(foco === 'enem' ? 'linguagens' : 'portugues')
-    // Limpa a letra E caso ele tenha preenchido no ENEM e voltado pro Fundamental
     if (foco === 'fundamental') setOpcoes({ ...opcoes, E: '' })
   }
 
@@ -101,7 +103,8 @@ export default function EnviarQuestaoEnem() {
 
       const { error } = await supabase.from('questoes_enem').insert([{
         professor_id: user.id,
-        foco_ensino: tipoFoco, // Mapeia exatamente de onde a questão veio
+        foco_ensino: tipoFoco,
+        banca: tipoFoco === 'fundamental' ? banca : 'GERAL',
         titulo: titulo.trim(),
         enunciado: enunciado.trim(),
         caderno: caderno,
@@ -140,29 +143,41 @@ export default function EnviarQuestaoEnem() {
             <p className="font-bold text-[#555] uppercase mt-4 text-sm md:text-lg">Para qual nível de ensino você deseja enviar a questão?</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
             {/* BLOCO FUNDAMENTAL */}
             <button 
-              onClick={() => escolherFoco('fundamental')}
-              className="bg-[#70E0BB] border-4 border-[#1A1A1A] rounded-[40px] p-8 md:p-12 shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] hover:-translate-y-2 hover:shadow-[12px_12px_0px_0px_rgba(26,26,26,1)] transition-all flex flex-col items-center justify-center text-center group"
+              onClick={() => escolherFoco('fundamental', 'GERAL')}
+              className="bg-[#70E0BB] border-4 border-[#1A1A1A] rounded-[40px] p-8 md:p-10 shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] hover:-translate-y-2 hover:shadow-[12px_12px_0px_0px_rgba(26,26,26,1)] transition-all flex flex-col items-center justify-center text-center group"
             >
               <div className="w-24 h-24 bg-white border-4 border-[#1A1A1A] rounded-full flex items-center justify-center mb-6 shadow-inner group-hover:scale-110 transition-transform">
                 <Rocket size={48} className="text-[#1A1A1A]" />
               </div>
-              <h2 className="text-3xl md:text-4xl font-black uppercase italic text-[#1A1A1A] leading-none mb-3">Ensino<br/>Fundamental</h2>
-              <p className="font-bold text-[#1A1A1A]/80 text-sm md:text-base">Estrutura lúdica, matérias base (Port/Mat/Ciências) e 4 alternativas (A até D).</p>
+              <h2 className="text-3xl font-black uppercase italic text-[#1A1A1A] leading-none mb-3">Ensino<br/>Fundamental</h2>
+              <p className="font-bold text-[#1A1A1A]/80 text-sm">Simulados gerais, matérias base (Port/Mat/Ciências) e 4 alternativas (A até D).</p>
+            </button>
+
+            {/* BLOCO SELETIVO IFMA */}
+            <button 
+              onClick={() => escolherFoco('fundamental', 'IFMA')}
+              className="bg-[#10B981] border-4 border-[#1A1A1A] rounded-[40px] p-8 md:p-10 shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] hover:-translate-y-2 hover:shadow-[12px_12px_0px_0px_rgba(26,26,26,1)] transition-all flex flex-col items-center justify-center text-center group"
+            >
+              <div className="w-24 h-24 bg-white border-4 border-[#1A1A1A] rounded-full flex items-center justify-center mb-6 shadow-inner group-hover:scale-110 transition-transform">
+                <School size={48} className="text-[#1A1A1A]" />
+              </div>
+              <h2 className="text-3xl font-black uppercase italic text-white leading-none mb-3 drop-shadow-[2px_2px_0px_#1A1A1A]">Seletivo<br/>IFMA</h2>
+              <p className="font-bold text-white text-sm drop-shadow-[1px_1px_0px_#1A1A1A]">Questões exclusivas para a aba IFMA do Ensino Fundamental (4 alternativas).</p>
             </button>
 
             {/* BLOCO ENSINO MÉDIO */}
             <button 
-              onClick={() => escolherFoco('enem')}
-              className="bg-sky-400 border-4 border-[#1A1A1A] rounded-[40px] p-8 md:p-12 shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] hover:-translate-y-2 hover:shadow-[12px_12px_0px_0px_rgba(26,26,26,1)] transition-all flex flex-col items-center justify-center text-center group"
+              onClick={() => escolherFoco('enem', 'GERAL')}
+              className="bg-sky-400 border-4 border-[#1A1A1A] rounded-[40px] p-8 md:p-10 shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] hover:-translate-y-2 hover:shadow-[12px_12px_0px_0px_rgba(26,26,26,1)] transition-all flex flex-col items-center justify-center text-center group"
             >
               <div className="w-24 h-24 bg-white border-4 border-[#1A1A1A] rounded-full flex items-center justify-center mb-6 shadow-inner group-hover:scale-110 transition-transform">
                 <GraduationCap size={48} className="text-[#1A1A1A]" />
               </div>
-              <h2 className="text-3xl md:text-4xl font-black uppercase italic text-white leading-none mb-3 drop-shadow-[2px_2px_0px_#1A1A1A]">Ensino<br/>Médio / ENEM</h2>
-              <p className="font-bold text-white text-sm md:text-base drop-shadow-[1px_1px_0px_#1A1A1A]">Padrão oficial (Linguagens, Humanas, Natureza) e 5 alternativas (A até E).</p>
+              <h2 className="text-3xl font-black uppercase italic text-white leading-none mb-3 drop-shadow-[2px_2px_0px_#1A1A1A]">Ensino<br/>Médio / ENEM</h2>
+              <p className="font-bold text-white text-sm drop-shadow-[1px_1px_0px_#1A1A1A]">Padrão oficial (Linguagens, Humanas, Natureza) e 5 alternativas (A até E).</p>
             </button>
           </div>
         </div>
@@ -206,11 +221,13 @@ export default function EnviarQuestaoEnem() {
         
         <header className="mb-8 border-b-4 border-dashed border-[#1A1A1A]/10 pb-4">
           <h1 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter text-[#1A1A1A] transform -rotate-1 leading-none">
-            {isKids ? 'Missão do Simulado ' : 'Questão do Simulado '} 
-            <span className={isKids ? 'text-[#FF0080]' : 'text-sky-400'}>{isKids ? 'Kids' : 'ENEM'}</span>
+            {banca === 'IFMA' ? 'Questão do Seletivo ' : isKids ? 'Missão do Simulado ' : 'Questão do Simulado '} 
+            <span className={banca === 'IFMA' ? 'text-[#10B981]' : isKids ? 'text-[#FF0080]' : 'text-sky-400'}>
+              {banca === 'IFMA' ? 'IFMA' : isKids ? 'Kids' : 'ENEM'}
+            </span>
           </h1>
           <p className="text-xs md:text-sm font-bold text-[#555] uppercase tracking-wide mt-3">
-            {isKids ? 'Preencha os detalhes para os pequenos heróis!' : 'Estrutura oficial de exames do Ensino Médio.'}
+            {banca === 'IFMA' ? 'Esta questão irá direto para a aba exclusiva de Simulados IFMA do Fundamental.' : isKids ? 'Preencha os detalhes para os pequenos heróis!' : 'Estrutura oficial de exames do Ensino Médio.'}
           </p>
         </header>
         
