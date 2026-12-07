@@ -145,8 +145,9 @@ export default function PainelProfessor() {
 
   const questoesFiltradas = questoes.filter(q => {
     if (filtroNivelQuestao === 'Todos') return true;
+    if (filtroNivelQuestao === 'ifma') return q.banca === 'IFMA';
     const focoQuestao = q.foco_ensino || 'enem'; 
-    return focoQuestao === filtroNivelQuestao;
+    return focoQuestao === filtroNivelQuestao && q.banca !== 'IFMA';
   });
 
   async function excluirAula(id, event) {
@@ -266,7 +267,32 @@ export default function PainelProfessor() {
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-black uppercase italic tracking-tighter mb-8 md:mb-10 border-b-4 md:border-b-8 border-[#FFDE03] inline-block">Painel de Controle</h1>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-              
+              {/* CARD DA GINCANA MATEMÁTICA */}
+<div className="bg-[#FFDE03] border-4 border-[#1A1A1A] rounded-[30px] md:rounded-[40px] p-5 md:p-8 shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] md:shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] flex flex-col justify-between group">
+  <div>
+    <Trophy size={32} className="mb-3 md:mb-4 text-[#1A1A1A] md:w-10 md:h-10" />
+    <h3 className="text-xl md:text-2xl font-black uppercase italic mb-1 md:mb-2 text-[#1A1A1A]">
+      Gincana Mat.
+    </h3>
+    <p className="font-bold text-sm md:text-base opacity-80 text-[#1A1A1A] leading-tight">
+      Game Show ao vivo para a turma.
+    </p>
+  </div>
+  <div className="flex flex-col gap-2 mt-4">
+    <button
+      onClick={() => (window.location.href = '/gincana-matematica')}
+      className="w-full py-2 md:py-3 bg-white text-[#1A1A1A] border-2 md:border-4 border-[#1A1A1A] rounded-xl font-black uppercase italic text-[10px] sm:text-xs shadow-[2px_2px_0px_0px_rgba(26,26,26,1)] hover:shadow-none transition-all"
+    >
+      Minhas Gincanas
+    </button>
+    <button
+      onClick={() => (window.location.href = '/gincana-matematica/criar')}
+      className="w-full py-2 md:py-3 bg-[#1A1A1A] text-[#FFDE03] border-2 md:border-4 border-[#1A1A1A] rounded-xl font-black uppercase italic text-[10px] sm:text-xs flex items-center justify-center gap-1 md:gap-2 hover:bg-[#FF0080] hover:text-white transition-colors"
+    >
+      <PlusCircle size={14} /> Nova Gincana
+    </button>
+  </div>
+</div>
               <div onClick={() => setAbaAtiva('correcoes')} className="sm:col-span-2 lg:col-span-2 bg-[#FF0080] border-4 border-[#1A1A1A] rounded-[30px] md:rounded-[40px] p-5 md:p-8 shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] md:shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] hover:translate-x-1 cursor-pointer relative overflow-hidden group">
                 <PenTool size={100} className="absolute -right-4 -bottom-4 text-white/20 transform rotate-12 md:w-[150px] md:h-[150px] md:-right-10 md:-bottom-10" />
                 <div className="relative z-10 text-white">
@@ -548,7 +574,7 @@ export default function PainelProfessor() {
             <h2 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter mb-6 md:mb-10 border-b-4 md:border-b-8 border-sky-400 inline-block">Catálogo de Simulados</h2>
             
             <div className="flex flex-wrap gap-2 mb-8 bg-white border-2 md:border-4 border-[#1A1A1A] p-2 rounded-xl shadow-[2px_2px_0px_0px_rgba(26,26,26,1)]">
-              {['Todos', 'fundamental', 'enem'].map(nivel => (
+              {['Todos', 'fundamental', 'ifma', 'enem'].map(nivel => (
                 <button 
                   key={nivel} 
                   onClick={() => setFiltroNivelQuestao(nivel)} 
@@ -556,7 +582,7 @@ export default function PainelProfessor() {
                     filtroNivelQuestao === nivel ? 'bg-[#FF0080] text-white border-[#1A1A1A] shadow-[2px_2px_0px_0px_rgba(26,26,26,1)]' : 'bg-transparent text-[#555] border-transparent hover:bg-[#F9F6F0]'
                   }`}
                 >
-                  {nivel === 'enem' ? 'Ensino Médio' : nivel}
+                  {nivel === 'enem' ? 'Ensino Médio' : nivel === 'ifma' ? 'IFMA' : nivel}
                 </button>
               ))}
             </div>
@@ -582,6 +608,11 @@ export default function PainelProfessor() {
                         <span className={`px-2 py-1 bg-[#1A1A1A] rounded-md text-[9px] font-black uppercase tracking-widest ${(q.foco_ensino || 'enem') === 'fundamental' ? 'text-[#70E0BB]' : 'text-sky-400'}`}>
                           {q.foco_ensino || 'enem'}
                         </span>
+                        {q.banca === 'IFMA' && (
+                          <span className="px-2 py-1 bg-[#10B981] text-white border border-[#1A1A1A] rounded-md text-[9px] font-black uppercase tracking-widest">
+                            IFMA
+                          </span>
+                        )}
                         <h3 className="text-lg md:text-xl font-black uppercase leading-tight text-[#1A1A1A] truncate">{q.titulo || q.disciplina || 'Questão'}</h3>
                       </div>
                       <p className="text-xs md:text-sm font-medium italic line-clamp-3 mb-4 text-[#555]">{q.enunciado || q.pergunta}</p>
