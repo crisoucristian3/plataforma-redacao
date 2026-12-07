@@ -12,6 +12,7 @@ export default function EditarQuestaoEnem() {
   const [salvando, setSalvando] = useState(false)
   
   const [focoEnsino, setFocoEnsino] = useState('fundamental')
+  const [banca, setBanca] = useState('GERAL')
   const [titulo, setTitulo] = useState('')
   const [enunciado, setEnunciado] = useState('')
   const [caderno, setCaderno] = useState('linguagens') 
@@ -50,6 +51,7 @@ export default function EditarQuestaoEnem() {
         setAlternativaCorreta(data.resposta_correta || '')
         setExplicacao(data.explicacao || '')
         setImagensAntigas(data.imagens_urls || [])
+        setBanca(data.banca || 'GERAL')
       }
     } catch (err) {
       alert("Erro ao carregar a questão: " + err.message)
@@ -108,15 +110,16 @@ export default function EditarQuestaoEnem() {
 
       // UPDATE no banco em vez de INSERT
       const { error } = await supabase.from('questoes_enem').update({
-        foco_ensino: focoEnsino,
-        titulo: titulo.trim(),
-        enunciado: enunciado.trim(),
-        caderno: caderno,
-        alternativas: opcoes,
-        resposta_correta: alternativaCorreta,
-        explicacao: explicacao.trim(),
-        imagens_urls: urlsImagensFinais.length > 0 ? urlsImagensFinais : null
-      }).eq('id', id)
+  foco_ensino: focoEnsino,
+  banca: focoEnsino === 'fundamental' ? banca : 'GERAL',
+  titulo: titulo.trim(),
+  enunciado: enunciado.trim(),
+  caderno: caderno,
+  alternativas: opcoes,
+  resposta_correta: alternativaCorreta,
+  explicacao: explicacao.trim(),
+  imagens_urls: urlsImagensFinais.length > 0 ? urlsImagensFinais : null
+}).eq('id', id)
 
       if (error) throw error
       
@@ -177,6 +180,12 @@ export default function EditarQuestaoEnem() {
               </label>
             </div>
           </div>
+          {isKids && (
+            <div className="space-y-2 mb-4">
+              ...
+            </div>
+          )}
+          
 
           <div className="space-y-2">
             <label className="flex items-center gap-2 font-black uppercase italic text-xs md:text-sm ml-1">
