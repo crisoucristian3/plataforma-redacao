@@ -336,7 +336,18 @@ const concluirLivro = async () => {
 
       <nav className="flex flex-col gap-3 md:gap-4 flex-1 shrink-0">
         <NavItem icon={<LayoutDashboard size={20} strokeWidth={3} className="md:w-6 md:h-6"/>} label="Home" color="#FF0080" active={abaAtiva === 'home' && !livroAtivo} onClick={() => {setAbaAtiva('home'); setLivroAtivo(null); setRedacaoSelecionada(null); setMenuAberto(false)}} />
-        <NavItem icon={<HelpCircle size={20} strokeWidth={3} className="md:w-6 md:h-6"/>} label="Simulados" color="#3B82F6" active={false} onClick={() => window.location.href = '/simulados'} />
+        <NavItem
+  icon={<HelpCircle size={20} strokeWidth={3} className="md:w-6 md:h-6"/>}
+  label="Simulados"
+  color="#3B82F6"
+  active={abaAtiva === 'simulados' && !livroAtivo}
+  onClick={() => {
+    setAbaAtiva('simulados')
+    setLivroAtivo(null)
+    setRedacaoSelecionada(null)
+    setMenuAberto(false)
+  }}
+/>
         <NavItem icon={<Gamepad2 size={20} strokeWidth={3} className="md:w-6 md:h-6"/>} label="Jogos" color="#F59E0B" active={abaAtiva === 'jogos' && !livroAtivo} onClick={() => {setAbaAtiva('jogos'); setLivroAtivo(null); setRedacaoSelecionada(null); setMenuAberto(false)}} />
         <NavItem icon={''} label="Mapa de Trilhas" color="#4ADE80" active={abaAtiva === 'trilhas' && !livroAtivo} onClick={() => {setAbaAtiva('trilhas'); setLivroAtivo(null); setRedacaoSelecionada(null); setMenuAberto(false)}} />
         <NavItem icon={<Trophy size={20} strokeWidth={3} className="md:w-6 md:h-6"/>} label="Desafios" color="#FFDE03" active={abaAtiva === 'temas' && !livroAtivo} onClick={() => {setAbaAtiva('temas'); setLivroAtivo(null); setRedacaoSelecionada(null); setMenuAberto(false)}} />
@@ -465,7 +476,10 @@ const concluirLivro = async () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                   {/* NOVO: CARD DE SIMULADOS AQUI NA TELA INICIAL (NO LUGAR DA VIVI) */}
-                  <div className="relative group p-6 md:p-8 rounded-[30px] md:rounded-[40px] bg-[#A78BFA] border-4 border-[#1A1A1A] shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] md:shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-pointer overflow-hidden" onClick={() => window.location.href = '/simulados'}>
+                  <div
+  className="relative group p-6 md:p-8 rounded-[30px] md:rounded-[40px] bg-[#A78BFA] border-4 border-[#1A1A1A] shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] md:shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-pointer overflow-hidden"
+  onClick={() => setAbaAtiva('simulados')}
+>
                     <div className="relative z-10 text-white">
                       <h3 className="text-2xl md:text-3xl font-black uppercase mb-1 md:mb-2 leading-tight">Super<br/>Simulado</h3>
                       <p className="font-bold opacity-90 mb-4 md:mb-6 text-sm md:text-base">Teste seus poderes agora!</p>
@@ -777,8 +791,71 @@ const concluirLivro = async () => {
                 </div>
               </div>
             )}
+{abaAtiva === 'simulados' && !livroAtivo && (
+              <div className="max-w-6xl mx-auto animate-in slide-in-from-bottom-8 duration-500">
+                <h2 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter text-[#1A1A1A] mb-8 md:mb-12 border-b-4 md:border-b-8 border-[#3B82F6] inline-block">
+                  Escolha seu Simulado
+                </h2>
 
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                  {/* CARD 1: SIMULADO GERAL */}
+                  <div
+                    onClick={() => (window.location.href = '/simulados')}
+                    className="bg-white border-4 border-[#1A1A1A] rounded-[30px] md:rounded-[40px] shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] md:shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] hover:-translate-y-2 hover:shadow-none transition-all cursor-pointer flex flex-col overflow-hidden group"
+                  >
+                    <div className="h-48 md:h-56 bg-[#A78BFA] border-b-4 border-[#1A1A1A] relative flex items-center justify-center overflow-hidden">
+                      <div className="absolute top-4 left-4 bg-[#FFDE03] text-[#1A1A1A] px-3 py-1 rounded-xl text-xs md:text-sm font-black uppercase border-2 border-[#1A1A1A] shadow-[2px_2px_0px_0px_rgba(26,26,26,1)] z-10">
+                        Fundamental
+                      </div>
+                      <HelpCircle
+                        size={80}
+                        className="text-white drop-shadow-md relative z-10 group-hover:rotate-12 transition-transform md:w-[100px] md:h-[100px]"
+                      />
+                    </div>
+                    <div className="p-6 md:p-8 flex flex-col flex-1">
+                      <h4 className="text-2xl md:text-3xl font-black uppercase leading-tight text-[#1A1A1A] mb-2 md:mb-3 italic">
+                        Super Simulado Geral
+                      </h4>
+                      <p className="font-bold text-[#555] text-sm md:text-base mb-6 md:mb-8 flex-1">
+                        Treine Português, Matemática, Ciências e Hist./Geo. com questões selecionadas para o seu nível!
+                      </p>
+                      <button className="w-full py-4 bg-[#3B82F6] border-4 border-[#1A1A1A] text-white rounded-2xl font-black uppercase text-sm md:text-lg flex items-center justify-center gap-2 shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] group-hover:bg-[#1A1A1A] transition-colors">
+                        <PlayCircle size={24} strokeWidth={3} /> Começar Agora
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* CARD 2: SELETIVO IFMA */}
+                  <div
+                    onClick={() => (window.location.href = '/simulados-ifma')}
+                    className="bg-white border-4 border-[#1A1A1A] rounded-[30px] md:rounded-[40px] shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] md:shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] hover:-translate-y-2 hover:shadow-none transition-all cursor-pointer flex flex-col overflow-hidden group"
+                  >
+                    <div className="h-48 md:h-56 bg-[#10B981] border-b-4 border-[#1A1A1A] relative flex items-center justify-center overflow-hidden">
+                      <div className="absolute top-4 left-4 bg-[#FFDE03] text-[#1A1A1A] px-3 py-1 rounded-xl text-xs md:text-sm font-black uppercase border-2 border-[#1A1A1A] shadow-[2px_2px_0px_0px_rgba(26,26,26,1)] z-10 animate-pulse">
+                        EXCLUSIVO!
+                      </div>
+                      <School
+                        size={80}
+                        className="text-white drop-shadow-md relative z-10 group-hover:rotate-12 transition-transform md:w-[100px] md:h-[100px]"
+                      />
+                    </div>
+                    <div className="p-6 md:p-8 flex flex-col flex-1">
+                      <h4 className="text-2xl md:text-3xl font-black uppercase leading-tight text-[#1A1A1A] mb-2 md:mb-3 italic">
+                        Simulado Seletivo IFMA
+                      </h4>
+                      <p className="font-bold text-[#555] text-sm md:text-base mb-6 md:mb-8 flex-1">
+                        Prepare-se para a prova do IFMA com questões focadas no seletivo e ganhe pontos no ranking!
+                      </p>
+                      <button className="w-full py-4 bg-[#10B981] border-4 border-[#1A1A1A] text-white rounded-2xl font-black uppercase text-sm md:text-lg flex items-center justify-center gap-2 shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] group-hover:bg-[#1A1A1A] transition-colors">
+                        <PlayCircle size={24} strokeWidth={3} /> Treinar pro IFMA
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
             {abaAtiva === 'jogos' && !livroAtivo && (
+              
               <div className="max-w-6xl mx-auto animate-in slide-in-from-bottom-8 duration-500">
                 <h2 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter text-[#1A1A1A] mb-8 md:mb-12 border-b-4 md:border-b-8 border-[#F59E0B] inline-block">Área de Jogos</h2>
                 
