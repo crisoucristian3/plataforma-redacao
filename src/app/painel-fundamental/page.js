@@ -797,7 +797,7 @@ const concluirLivro = async () => {
                   Escolha seu Simulado
                 </h2>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
                   {/* CARD 1: SIMULADO GERAL */}
                   <div
                     onClick={() => (window.location.href = '/simulados')}
@@ -848,6 +848,32 @@ const concluirLivro = async () => {
                       </p>
                       <button className="w-full py-4 bg-[#10B981] border-4 border-[#1A1A1A] text-white rounded-2xl font-black uppercase text-sm md:text-lg flex items-center justify-center gap-2 shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] group-hover:bg-[#1A1A1A] transition-colors">
                         <PlayCircle size={24} strokeWidth={3} /> Treinar pro IFMA
+                      </button>
+                    </div>
+                  </div>
+                  {/* CARD 3: SIMULADO OBMEP */}
+                  <div
+                    onClick={() => (window.location.href = '/simulados-obmep')}
+                    className="bg-white border-4 border-[#1A1A1A] rounded-[30px] md:rounded-[40px] shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] md:shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] hover:-translate-y-2 hover:shadow-none transition-all cursor-pointer flex flex-col overflow-hidden group"
+                  >
+                    <div className="h-48 md:h-56 bg-[#FFDE03] border-b-4 border-[#1A1A1A] relative flex items-center justify-center overflow-hidden">
+                      <div className="absolute top-4 left-4 bg-[#FF0080] text-white px-3 py-1 rounded-xl text-xs md:text-sm font-black uppercase border-2 border-[#1A1A1A] shadow-[2px_2px_0px_0px_rgba(26,26,26,1)] z-10 animate-pulse">
+                        NÍVEIS 1, 2 e 3
+                      </div>
+                      <Trophy
+                        size={80}
+                        className="text-[#1A1A1A] drop-shadow-md relative z-10 group-hover:rotate-12 transition-transform md:w-[100px] md:h-[100px]"
+                      />
+                    </div>
+                    <div className="p-6 md:p-8 flex flex-col flex-1">
+                      <h4 className="text-2xl md:text-3xl font-black uppercase leading-tight text-[#1A1A1A] mb-2 md:mb-3 italic">
+                        Simulado OBMEP
+                      </h4>
+                      <p className="font-bold text-[#555] text-sm md:text-base mb-6 md:mb-8 flex-1">
+                        Escolha seu nível (1, 2 ou 3) e encare desafios olímpicos de matemática!
+                      </p>
+                      <button className="w-full py-4 bg-[#F59E0B] border-4 border-[#1A1A1A] text-white rounded-2xl font-black uppercase text-sm md:text-lg flex items-center justify-center gap-2 shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] group-hover:bg-[#1A1A1A] transition-colors">
+                        <PlayCircle size={24} strokeWidth={3} /> Escolher Nível
                       </button>
                     </div>
                   </div>
