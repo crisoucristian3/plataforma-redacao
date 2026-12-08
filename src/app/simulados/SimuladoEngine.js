@@ -54,12 +54,12 @@ export default function SimuladoEngine({
 
       let query = supabase.from('questoes_enem').select('*')
 
-      if (banca === 'IFMA') {
-        // Busca exclusivamente questões marcadas como IFMA
-        query = query.eq('banca', 'IFMA')
+      if (banca !== 'GERAL') {
+        // Busca exclusivamente questões da banca selecionada (IFMA, OBMEP_N1, OBMEP_N2, OBMEP_N3)
+        query = query.eq('banca', banca)
       } else {
-        // Busca questões gerais do nível do aluno (ignorando as do IFMA)
-        query = query.eq('foco_ensino', focoAluno).neq('banca', 'IFMA')
+        // Busca apenas questões gerais do nível do aluno
+        query = query.eq('foco_ensino', focoAluno).or('banca.is.null,banca.eq.GERAL')
       }
 
       const { data, error } = await query
