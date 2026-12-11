@@ -282,46 +282,49 @@ const bgMusicRef = useRef(null);
           <canvas ref={canvasRef} className="cidade-canvas" />
 
           {toast && (
-            <div className="absolute top-20 left-1/2 -translate-x-1/2 z-30 hud-pill rounded-full px-5 py-2.5 text-sm font-extrabold text-yellow-200">
+            <div className="absolute top-14 lg:top-20 left-1/2 -translate-x-1/2 z-30 hud-pill rounded-full px-4 py-1.5 lg:px-5 lg:py-2.5 text-xs lg:text-sm font-extrabold text-yellow-200 whitespace-nowrap">
               {toast}
             </div>
           )}
-{/* BOTÃO DE SOM */}
+
+          {/* BOTÃO DE SOM */}
           <button
             onClick={() => setMusicaAtiva((prev) => !prev)}
-            className="fixed bottom-20 right-4 z-40 px-4 py-2 rounded-2xl bg-[#FFDE03] hover:bg-white border-4 border-[#1A1A1A] text-[#1A1A1A] font-black uppercase text-xs shadow-[4px_4px_0px_0px_#1A1A1A] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-pointer"
+            className="fixed bottom-14 lg:bottom-20 right-3 lg:right-4 z-40 px-3 py-1.5 lg:px-4 lg:py-2 rounded-xl lg:rounded-2xl bg-[#FFDE03] hover:bg-white border-2 lg:border-4 border-[#1A1A1A] text-[#1A1A1A] font-black uppercase text-[11px] lg:text-xs shadow-[3px_3px_0px_0px_#1A1A1A] lg:shadow-[4px_4px_0px_0px_#1A1A1A] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-pointer"
           >
             {musicaAtiva ? '🔊 Som' : '🔇 Mudo'}
           </button>
+
           {/* HUD SUPERIOR ESQUERDA */}
-          <div className="absolute top-4 left-4 z-20 flex flex-col gap-3 max-w-xs">
+          <div className="absolute top-2.5 left-2.5 lg:top-4 lg:left-4 z-20 flex flex-col gap-2 lg:gap-3 max-w-[200px] lg:max-w-xs">
             <button
               onClick={() => setProgressOpen(true)}
-              className="hud-pill rounded-2xl px-4 py-2 flex items-center gap-3 text-left cursor-pointer"
+              className="hud-pill rounded-xl lg:rounded-2xl px-2.5 py-1.5 lg:px-4 lg:py-2 flex items-center gap-2 lg:gap-3 text-left cursor-pointer"
             >
-              <div className="w-9 h-9 rounded-full bg-blue-500 border-2 border-white flex items-center justify-center font-black text-white">
+              <div className="w-7 h-7 lg:w-9 lg:h-9 rounded-full bg-blue-500 border-2 border-white flex items-center justify-center font-black text-xs lg:text-base text-white shrink-0">
                 {playerName[0]}
               </div>
-              <div className="flex flex-col">
-                <span className="font-bold text-sm leading-tight">
+              <div className="flex flex-col min-w-0">
+                <span className="font-bold text-xs lg:text-sm leading-tight truncate">
                   {playerName} • <span className="text-emerald-300">{levelInfo.name}</span>
                 </span>
-                <div className="flex items-center gap-3 text-xs font-bold mt-0.5">
+                <div className="flex items-center gap-2 lg:gap-3 text-[11px] lg:text-xs font-bold mt-0.5">
                   <span className="flex items-center gap-1 text-yellow-300">
-                    <Star className="w-3.5 h-3.5 fill-yellow-300" />
+                    <Star className="w-3 h-3 lg:w-3.5 lg:h-3.5 fill-yellow-300" />
                     {xp} XP
                   </span>
                   <span className="flex items-center gap-1 text-amber-300">
-                    <Coins className="w-3.5 h-3.5" />
+                    <Coins className="w-3 h-3 lg:w-3.5 lg:h-3.5" />
                     {coins}
                   </span>
                 </div>
               </div>
             </button>
 
+            {/* Card de Missão Ativa visível apenas no PC para não poluir o celular */}
             <button
               onClick={() => setMissionsOpen(true)}
-              className="hud-pill rounded-2xl px-4 py-2.5 text-xs text-left cursor-pointer"
+              className="hidden lg:block hud-pill rounded-2xl px-4 py-2.5 text-xs text-left cursor-pointer"
             >
               <div className="flex items-center gap-1.5 text-yellow-300 font-extrabold uppercase tracking-wide mb-1">
                 <ScrollText className="w-4 h-4" />
@@ -331,16 +334,19 @@ const bgMusicRef = useRef(null);
             </button>
           </div>
 
-          {/* HUD SUPERIOR CENTRO */}
-          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 hidden sm:flex items-center gap-2 hud-pill rounded-full px-5 py-2">
+          {/* HUD SUPERIOR CENTRO (apenas PC) */}
+          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 hidden lg:flex items-center gap-2 hud-pill rounded-full px-5 py-2">
             <Compass className="w-4 h-4 text-sky-300" />
             <span className="font-extrabold text-sm">{playerInfo.zone.name}</span>
             <span className="text-xs text-white/75">({playerInfo.zone.labelPt})</span>
           </div>
 
           {/* HUD SUPERIOR DIREITA */}
-          <div className="absolute top-4 right-4 z-20 flex flex-col items-end gap-3">
-            <div className="minimap-container" title="Minimapa da Cidade">
+          <div className="absolute top-2.5 right-2.5 lg:top-4 lg:right-4 z-20 flex flex-col items-end gap-1.5 lg:gap-3">
+            <div
+              className="minimap-container origin-top-right scale-75 lg:scale-100 -mb-6 lg:mb-0"
+              title="Minimapa da Cidade"
+            >
               <div className="minimap-road-h" />
               <div className="minimap-road-v" />
               <div className="minimap-plaza" />
@@ -352,47 +358,47 @@ const bgMusicRef = useRef(null);
               <div className="minimap-player-dot" style={{ left: `${minimapX}%`, top: `${minimapY}%` }} />
             </div>
 
-            <div className="flex gap-2">
+            <div className="flex gap-1.5 lg:gap-2">
               <button
                 onClick={() => gameApiRef.current?.zoomIn()}
-                className="btn-game p-2.5 rounded-xl bg-white text-slate-800 border-2 border-slate-200 cursor-pointer"
+                className="btn-game p-1.5 lg:p-2.5 rounded-lg lg:rounded-xl bg-white text-slate-800 border-2 border-slate-200 cursor-pointer"
                 title="Aproximar câmera"
               >
-                <ZoomIn className="w-5 h-5" />
+                <ZoomIn className="w-4 h-4 lg:w-5 lg:h-5" />
               </button>
               <button
                 onClick={() => gameApiRef.current?.zoomOut()}
-                className="btn-game p-2.5 rounded-xl bg-white text-slate-800 border-2 border-slate-200 cursor-pointer"
+                className="btn-game p-1.5 lg:p-2.5 rounded-lg lg:rounded-xl bg-white text-slate-800 border-2 border-slate-200 cursor-pointer"
                 title="Afastar câmera"
               >
-                <ZoomOut className="w-5 h-5" />
+                <ZoomOut className="w-4 h-4 lg:w-5 lg:h-5" />
               </button>
               <button
                 onClick={() => setTela('menu')}
-                className="btn-game p-2.5 rounded-xl bg-rose-500 text-white border-2 border-white cursor-pointer"
+                className="btn-game p-1.5 lg:p-2.5 rounded-lg lg:rounded-xl bg-rose-500 text-white border-2 border-white cursor-pointer"
                 title="Voltar ao Menu"
               >
-                <Home className="w-5 h-5" />
+                <Home className="w-4 h-4 lg:w-5 lg:h-5" />
               </button>
             </div>
           </div>
 
-          {/* BOTÃO DE INTERAÇÃO */}
+          {/* BOTÃO DE INTERAÇÃO (aparece automaticamente perto de NPC/item) */}
           {playerInfo.nearbyTarget && !anyModalOpen && (
-            <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-20">
+            <div className="absolute bottom-3 lg:bottom-20 left-1/2 -translate-x-1/2 z-30">
               <button
                 onClick={handleInteract}
-                className="btn-game flex items-center gap-2.5 px-5 py-3 rounded-full bg-amber-400 text-amber-950 font-black text-sm sm:text-base border-2 border-white cursor-pointer"
+                className="btn-game flex items-center gap-2 px-4 py-2 lg:px-5 lg:py-3 rounded-full bg-amber-400 text-amber-950 font-black text-xs lg:text-base border-2 border-white shadow-lg cursor-pointer whitespace-nowrap"
               >
                 {playerInfo.nearbyTarget.kind === 'npc' ? (
                   <>
-                    <MessageCircle className="w-5 h-5" />
-                    Falar com {playerInfo.nearbyTarget.data.name} (E)
+                    <MessageCircle className="w-4 h-4 lg:w-5 lg:h-5" />
+                    Falar com {playerInfo.nearbyTarget.data.name}
                   </>
                 ) : (
                   <>
-                    <Hand className="w-5 h-5" />
-                    Pegar {playerInfo.nearbyTarget.data.nameEn} (E)
+                    <Hand className="w-4 h-4 lg:w-5 lg:h-5" />
+                    Pegar {playerInfo.nearbyTarget.data.nameEn}
                   </>
                 )}
               </button>
@@ -400,26 +406,26 @@ const bgMusicRef = useRef(null);
           )}
 
           {/* HUD INFERIOR */}
-<div className="absolute bottom-4 left-4 z-20 hud-pill rounded-xl px-3.5 py-2 text-xs font-semibold hidden lg:block">
-  <span className="text-yellow-300 font-bold">WASD / Setas</span> andar •{' '}
-  <span className="text-amber-300 font-bold">E</span> interagir •{' '}
-  <span className="text-sky-300 font-bold">Scroll</span> zoom
-</div>
+          <div className="absolute bottom-4 left-4 z-20 hud-pill rounded-xl px-3.5 py-2 text-xs font-semibold hidden lg:block">
+            <span className="text-yellow-300 font-bold">WASD / Setas</span> andar •{' '}
+            <span className="text-amber-300 font-bold">E</span> interagir •{' '}
+            <span className="text-sky-300 font-bold">Scroll</span> zoom
+          </div>
 
-<ControlesTouch />
+          <ControlesTouch />
 
-          <div className="absolute bottom-4 right-4 z-20 flex gap-2">
+          <div className="absolute bottom-2.5 right-3 lg:bottom-4 lg:right-4 z-20 flex gap-1.5 lg:gap-2">
             <button
               onClick={() => setMissionsOpen(true)}
-              className="btn-game flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-amber-400 text-amber-950 font-extrabold text-sm border-2 border-white cursor-pointer"
+              className="btn-game flex items-center gap-1.5 px-3 py-1.5 lg:px-4 lg:py-2.5 rounded-xl lg:rounded-2xl bg-amber-400 text-amber-950 font-extrabold text-xs lg:text-sm border-2 border-white cursor-pointer"
             >
               Missões
             </button>
             <button
               onClick={() => setInventoryOpen(true)}
-              className="btn-game flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-500 text-white font-bold text-sm border-2 border-white cursor-pointer"
+              className="btn-game flex items-center gap-1.5 px-3 py-1.5 lg:px-4 lg:py-2.5 rounded-xl lg:rounded-2xl bg-indigo-500 text-white font-bold text-xs lg:text-sm border-2 border-white cursor-pointer"
             >
-              <Backpack className="w-4 h-4" />
+              <Backpack className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
               Mochila ({inventory.length})
             </button>
           </div>
