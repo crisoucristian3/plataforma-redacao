@@ -985,11 +985,14 @@ const concluirLivro = async () => {
                     onClick={() => (window.location.href = '/cidade-do-ingles')}
                     className="bg-white border-4 border-[#1A1A1A] rounded-[30px] md:rounded-[40px] shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] md:shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] hover:-translate-y-2 hover:shadow-none transition-all cursor-pointer flex flex-col overflow-hidden group"
                   >
-                    <div className="h-48 md:h-56 bg-[#A78BFA] border-b-4 border-[#1A1A1A] relative flex items-center justify-center">
-  <div className="absolute top-4 left-4 bg-[#FFDE03] text-[#1A1A1A] px-3 py-1 rounded-xl text-xs ...">
+                    <div className="h-48 md:h-56 bg-[#A78BFA] border-b-4 border-[#1A1A1A] relative flex items-center justify-center overflow-hidden">
+  <div className="absolute top-4 left-4 bg-[#FFDE03] text-[#1A1A1A] px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-[#1A1A1A] shadow-[2px_2px_0px_#1A1A1A]">
     NOVO!
   </div>
-  <Globe className="w-20 h-20 text-[#1A1A1A]" strokeWidth={2.2} />
+  <Globe
+    className="w-20 h-20 text-[#1A1A1A] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
+    strokeWidth={2.2}
+  />
 </div>
                     <div className="p-6 md:p-8 flex flex-col flex-1">
                       <h4 className="text-2xl md:text-3xl font-black uppercase leading-tight text-[#1A1A1A] mb-2 md:mb-3 italic">
