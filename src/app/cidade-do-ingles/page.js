@@ -26,6 +26,7 @@ import MissionCompleteModal from './components/MissionCompleteModal';
 import MissionsModal from './components/MissionsModal';
 import ProgressModal from './components/ProgressModal';
 import './cidade.css';
+import ControlesTouch from './components/ControlesTouch';
 
 export default function CidadeDoInglesPage() {
   const canvasRef = useRef(null);
@@ -399,11 +400,13 @@ const bgMusicRef = useRef(null);
           )}
 
           {/* HUD INFERIOR */}
-          <div className="absolute bottom-4 left-4 z-20 hud-pill rounded-xl px-3.5 py-2 text-xs font-semibold hidden md:block">
-            <span className="text-yellow-300 font-bold">WASD / Setas</span> andar •{' '}
-            <span className="text-amber-300 font-bold">E</span> interagir •{' '}
-            <span className="text-sky-300 font-bold">Scroll</span> zoom
-          </div>
+<div className="absolute bottom-4 left-4 z-20 hud-pill rounded-xl px-3.5 py-2 text-xs font-semibold hidden lg:block">
+  <span className="text-yellow-300 font-bold">WASD / Setas</span> andar •{' '}
+  <span className="text-amber-300 font-bold">E</span> interagir •{' '}
+  <span className="text-sky-300 font-bold">Scroll</span> zoom
+</div>
+
+<ControlesTouch />
 
           <div className="absolute bottom-4 right-4 z-20 flex gap-2">
             <button
