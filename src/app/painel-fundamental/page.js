@@ -4,7 +4,7 @@ import {
   LayoutDashboard, PlayCircle, UserCircle, LogOut, ChevronRight, 
   CheckCircle2, Clock, BookOpen, ArrowRight, FileText, Sparkles, 
   Pencil, Star, StickyNote, Menu, X, AlertCircle,Calculator, 
-  Headphones, Rocket, Trophy, Gamepad2, School, Bot, MessageCircle, Send, ArrowLeft, LifeBuoy, Map, ChevronLeft, HelpCircle, Puzzle, Grid3X3
+  Headphones, Rocket, Trophy, Gamepad2, School, Bot, MessageCircle, Send, ArrowLeft, LifeBuoy, Map, ChevronLeft, HelpCircle, Puzzle, Grid3X3,Globe,
 } from 'lucide-react'
 
 // ARRAY DE AVATARES DIVERTIDOS E INCLUSIVOS
@@ -985,11 +985,12 @@ const concluirLivro = async () => {
                     onClick={() => (window.location.href = '/cidade-do-ingles')}
                     className="bg-white border-4 border-[#1A1A1A] rounded-[30px] md:rounded-[40px] shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] md:shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] hover:-translate-y-2 hover:shadow-none transition-all cursor-pointer flex flex-col overflow-hidden group"
                   >
-                    <div className="h-48 md:h-56 bg-[#A78BFA] border-b-4 border-[#1A1A1A] relative flex items-center justify-center overflow-hidden">
-                      <div className="absolute top-4 left-4 bg-[#FFDE03] text-[#1A1A1A] px-3 py-1 rounded-xl text-xs md:text-sm font-black uppercase border-2 border-[#1A1A1A] shadow-[2px_2px_0px_0px_rgba(26,26,26,1)] z-10 animate-pulse">
-                        NOVO!
-                      </div>
-                    </div>
+                    <div className="h-48 md:h-56 bg-[#A78BFA] border-b-4 border-[#1A1A1A] relative flex items-center justify-center">
+  <div className="absolute top-4 left-4 bg-[#FFDE03] text-[#1A1A1A] px-3 py-1 rounded-xl text-xs ...">
+    NOVO!
+  </div>
+  <Globe className="w-20 h-20 text-[#1A1A1A]" strokeWidth={2.2} />
+</div>
                     <div className="p-6 md:p-8 flex flex-col flex-1">
                       <h4 className="text-2xl md:text-3xl font-black uppercase leading-tight text-[#1A1A1A] mb-2 md:mb-3 italic">
                         Cidade do Inglês
