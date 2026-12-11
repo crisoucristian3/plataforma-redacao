@@ -980,6 +980,28 @@ const concluirLivro = async () => {
                       </button>
                     </div>
                   </div>
+                  {/* CARD: CIDADE DO INGLÊS */}
+                  <div
+                    onClick={() => (window.location.href = '/cidade-do-ingles')}
+                    className="bg-white border-4 border-[#1A1A1A] rounded-[30px] md:rounded-[40px] shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] md:shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] hover:-translate-y-2 hover:shadow-none transition-all cursor-pointer flex flex-col overflow-hidden group"
+                  >
+                    <div className="h-48 md:h-56 bg-[#A78BFA] border-b-4 border-[#1A1A1A] relative flex items-center justify-center overflow-hidden">
+                      <div className="absolute top-4 left-4 bg-[#FFDE03] text-[#1A1A1A] px-3 py-1 rounded-xl text-xs md:text-sm font-black uppercase border-2 border-[#1A1A1A] shadow-[2px_2px_0px_0px_rgba(26,26,26,1)] z-10 animate-pulse">
+                        NOVO!
+                      </div>
+                    </div>
+                    <div className="p-6 md:p-8 flex flex-col flex-1">
+                      <h4 className="text-2xl md:text-3xl font-black uppercase leading-tight text-[#1A1A1A] mb-2 md:mb-3 italic">
+                        Cidade do Inglês
+                      </h4>
+                      <p className="font-bold text-[#555] text-sm md:text-base mb-6 md:mb-8 flex-1">
+                        Explore a cidade, converse com os moradores e cumpra missões para aprender inglês brincando!
+                      </p>
+                      <button className="w-full py-4 bg-[#70E0BB] border-4 border-[#1A1A1A] text-[#1A1A1A] rounded-2xl font-black uppercase text-sm md:text-lg flex items-center justify-center gap-2 shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] group-hover:bg-[#FFDE03] transition-colors">
+                        <PlayCircle size={24} strokeWidth={3} /> Jogar Agora
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             )}
