@@ -6,7 +6,7 @@ import {
   Pencil, Star, StickyNote, Menu, X, AlertCircle,Calculator, 
   Headphones, Rocket, Trophy, Gamepad2, School, Bot, MessageCircle, Send, ArrowLeft, LifeBuoy, Map, ChevronLeft, HelpCircle, Puzzle, Grid3X3,Globe,
 } from 'lucide-react'
-
+import BotaoTabuadaRapida from '../tabuada-rapida/BotaoTabuadaRapida'
 // ARRAY DE AVATARES DIVERTIDOS E INCLUSIVOS
 const AVATARES_DISPONIVEIS = [
   "https://api.dicebear.com/9.x/fun-emoji/svg?seed=Felix&backgroundColor=70E0BB",
@@ -1006,6 +1006,7 @@ const concluirLivro = async () => {
                       </button>
                     </div>
                   </div>
+                  <BotaoTabuadaRapida/>
                 </div>
               </div>
             )}
